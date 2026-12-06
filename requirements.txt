@@ -1,0 +1,14 @@
+# Core project dependencies
+fiftyone
+ultralytics
+opencv-python-headless
+pandas==2.2.3
+numpy
+matplotlib
+PyYAML
+tqdm
+Pillow
+
+# PyTorch is provided by many Google Colab GPU runtimes.
+# Install a PyTorch build compatible with your CUDA/runtime if running elsewhere.
+# FFmpeg is a system dependency used for video re-encoding; install it separately.

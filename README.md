@@ -1,70 +1,92 @@
 # Forest-Road Wildlife Detection and Risk Awareness
 
-**AAI-521: Computer Vision and Machine Learning — Team 3**  
-University of San Diego | December 2026
-
-## Team
-- Moinuddin K
-- Ravisha Krishnamurthy
-- Amita Sirohi
+**AAI-521 Final Team Project — Team 3**  
+**Team members:** Moinuddin K, Ravisha Krishnamurthy, and Amita Sirohi  
+**University:** University of San Diego  
+**Date:** December 2026
 
 ## Project overview
-This project implements a computer-vision prototype that detects deer, bears, and pigs in images and roadside video using a fine-tuned YOLOv8s object detector. A separate rule-based layer converts detected bounding-box position and area into visual `SAFE`, `CAUTION`, or `HIGH COLLISION RISK` awareness labels.
 
-These labels are heuristic prompts for human review. They are **not calibrated collision probabilities**, autonomous-driving commands, or estimates of physical distance or time-to-collision.
+This project is a computer-vision prototype that detects three wildlife classes in roadside imagery: deer, bear, and pig.
 
-## Dataset
-The project subset was prepared using the FiftyOne Open Images loader and exported in YOLO format.
+The team fine-tuned a pretrained YOLOv8s object detector using images and bounding-box annotations retrieved through the FiftyOne Open Images loader. The notebook also demonstrates video inference and a rule-based, frame-level risk-awareness overlay.
 
-| Split | Images | Bounding boxes |
-|---|---:|---:|
-| Training | 3,253 | 5,907 |
-| Validation | 164 | 245 |
+The prototype's `SAFE`, `CAUTION`, and `HIGH COLLISION RISK` labels are heuristic visual prompts for human review. They are **not calibrated collision probabilities** and are not autonomous-driving commands.
 
-Target classes: Deer, Bear, Pig. The validation split was used during training/checkpoint selection; it is not an independent test set.
+## Reported results
 
-## Model and reported validation results
-- Model: pretrained YOLOv8s fine-tuned for three classes
-- Epochs: 30
-- Image size: 640
-- Batch size: 8
-- Seed: 42
-- Training hardware: NVIDIA Tesla T4
+On the project validation split, the selected checkpoint achieved:
 
-Reported project validation metrics:
-- Precision: 79.82%
-- Recall: 76.77%
-- mAP@50: 84.73%
-- mAP@50–95: 67.89%
+| Metric | Result |
+|---|---:|
+| Precision | 79.82% |
+| Recall | 76.77% |
+| mAP@50 | 84.73% |
+| mAP@50–95 | 67.89% |
 
-See `reports/Team03_FinalReport.pdf` and the notebook for methodology, class-level metrics, figures, discussion, and limitations.
+The roadside video demonstration processed 551 frames and recorded 1,332 detections, all classified as deer. The frame-level heuristic assigned 369 frames to `CAUTION` and 182 to `HIGH COLLISION RISK`; no frames were labeled `SAFE`.
 
-## Repository contents
-- `notebooks/AAI521_Final_Wildlife_Risk_Awareness_MS.ipynb` — project notebook, including code and saved outputs
-- `reports/Team03_FinalReport.pdf` — technical report
-- `requirements.txt` — main Python dependencies
+The validation split was used for checkpoint selection, so these metrics are not results from an untouched independent test set.
 
-## Run in Google Colab
-1. Open the notebook from `notebooks/` in Google Colab.
-2. Select a GPU runtime when available.
-3. Follow the notebook setup instructions and mount Google Drive if using the saved model/data paths.
-4. Ensure the dataset, trained checkpoint, and demo video are available at the paths configured in the notebook.
-5. Run the preparation, training, validation, and inference sections as needed. Training can take time; do not rerun it merely to inspect saved outputs.
+## Repository structure
 
-The notebook includes environment-specific paths. Update those paths for your own Colab/Drive layout before reproducing the workflow.
+```text
+MS-AAI-521-Group3/
+├── notebooks/
+│   └── AAI521_Final_Wildlife_Risk_Awareness_MS.ipynb
+├── reports/
+│   ├── Team03_FinalReport.pdf
+│   └── AAI521_Final_Wildlife_Risk_Awareness_MS.pdf
+├── presentation/
+│   └── Team03_Presentation-Video.mp4
+├── model/
+│   └── best.pt
+├── outputs/
+│   ├── confusion_matrix.png
+│   ├── results.csv
+│   └── results.png
+├── sample_images/
+│   ├── Brown-bear.jpg
+│   ├── Deer_forest.jpg
+│   └── Locha(js).jpg
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-## Video risk-awareness heuristic
-The demonstration uses normalized bounding-box center position and box area. The configured region is center-x 0.20–0.90 and center-y at least 0.35; the box-area threshold is 0.020. These hand-set geometric rules are a prototype only. The system does not perform vehicle detection, road segmentation, camera calibration, physical-distance estimation, trajectory tracking, motion estimation, or time-to-collision calculation.
+## Getting started
 
-## Limitations
-- Validation data were used for checkpoint selection; an untouched independent test set is still needed.
-- Class balance is uneven, with fewer bear examples and validation instances.
-- The selected video demonstration contained deer detections only; it does not demonstrate bears or pigs in video.
-- The risk overlay is heuristic and is not a validated road-safety system.
-- More diverse labeled data, negative examples, temporal tracking, road/vehicle understanding, and calibrated alert evaluation are future work.
+The main workflow is designed for **Google Colab with an NVIDIA GPU** (the project was trained on an NVIDIA Tesla T4).
 
-## References and source attribution
-See the References section in the technical report for Open Images, Ultralytics, FiftyOne, and Pexels sources and license information. The notebook/report also include an AI assistance disclosure.
+1. Open the notebook in `notebooks/` using Google Colab.
+2. Select **Runtime → Change runtime type → T4 GPU** (or another supported GPU).
+3. Run the notebook cells in order. The notebook installs its Python dependencies and retrieves image data through FiftyOne.
+4. Follow the notebook instructions to train/evaluate the model and run video inference.
 
-## License
-No repository software license has been specified. Dataset and demonstration-video materials remain subject to their respective source terms and licenses.
+The notebook uses temporary `/content` storage. Copy outputs you want to keep to Google Drive or download them before the Colab runtime is reset.
+
+## Dependencies
+
+Install the packages listed in `requirements.txt` in a compatible Python environment. Google Colab may already provide PyTorch and CUDA; use a PyTorch build compatible with the runtime rather than blindly replacing it.
+
+FFmpeg is also used by the notebook to re-encode the demonstration video when needed. It must be available on the system path.
+
+## Model and output files
+
+- `model/best.pt` — selected trained YOLOv8s checkpoint.
+- `outputs/results.csv` — training metrics recorded by Ultralytics.
+- `outputs/results.png` — training-results visualization.
+- `outputs/confusion_matrix.png` — validation confusion matrix.
+
+## Important limitations
+
+- The detector covers wildlife classes only; it does not detect vehicles or segment the road.
+- It does not estimate physical distance, vehicle speed, animal direction, trajectories, or time-to-collision.
+- Bounding-box size and image position are heuristic cues affected by perspective, pose, resolution, and cropping.
+- The video demonstration contained deer detections only; this does not establish that the model cannot detect bears or pigs.
+- Bear has fewer validation instances than deer and pig, so class-level conclusions for bear are less stable.
+- A separate independent test set and broader roadside video evaluation are recommended.
+
+## Data and attribution
+
+The notebook uses the FiftyOne Open Images loader for image and annotation retrieval. Refer to the final report for project references and the AI-assistance disclosure. Confirm and cite the exact source page, creator, and date for any third-party roadside video used in a public release.

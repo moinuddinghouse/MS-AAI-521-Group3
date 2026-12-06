@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Training and dataset artifacts (large/generated)
+runs/
+wildlife_runs/
+wildlife_training/
+forest_road_yolo/
+oi_meta/
+*.cache
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
