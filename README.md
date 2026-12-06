@@ -90,3 +90,18 @@ FFmpeg is also used by the notebook to re-encode the demonstration video when ne
 ## Data and attribution
 
 The notebook uses the FiftyOne Open Images loader for image and annotation retrieval. Refer to the final report for project references and the AI-assistance disclosure. Confirm and cite the exact source page, creator, and date for any third-party roadside video used in a public release.
+
+## Deploy the public Streamlit demo
+
+The repository includes a public, no-login image-inference app in `app.py`. It loads the trained checkpoint from `model/best.pt`; no Google Cloud project, OAuth credentials, or Streamlit secrets are required.
+
+1. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in.
+2. Connect/authorize the GitHub account that has admin access to this repository.
+3. Select **Create app** and choose **Deploy a public app** (or the equivalent create/deploy option shown in your workspace).
+4. Set repository to `moinuddinghouse/MS-AAI-521-Group3`, branch to `main`, and main file path to `app.py`.
+5. In Advanced settings, select Python 3.11 if available, then deploy.
+6. Wait for the build to finish. Streamlit will provide a public `*.streamlit.app` URL.
+
+The demo currently supports image uploads (JPG, JPEG, PNG, WEBP). The first startup may take several minutes while the model dependencies are installed and the checkpoint is loaded. Do not add passwords or secrets for this no-login version.
+
+**Deployment note:** The app is a public demo. Anyone with its URL can access it and submit images. Uploaded images are processed for inference by the app; do not upload sensitive or private imagery.
