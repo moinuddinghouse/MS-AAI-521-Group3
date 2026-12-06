@@ -1,14 +1,6 @@
-# Core project dependencies
-fiftyone
-ultralytics
-opencv-python-headless
-pandas==2.2.3
-numpy
-matplotlib
-PyYAML
-tqdm
-Pillow
-
-# PyTorch is provided by many Google Colab GPU runtimes.
-# Install a PyTorch build compatible with your CUDA/runtime if running elsewhere.
-# FFmpeg is a system dependency used for video re-encoding; install it separately.
+# Lightweight inference dependencies for Streamlit Community Cloud
+streamlit>=1.36,<2
+ultralytics>=8.2,<9
+opencv-python-headless>=4.8
+Pillow>=10
+numpy<2.0
